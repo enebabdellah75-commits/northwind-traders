@@ -19,12 +19,15 @@ public class NorthwindTraders {
 
             Statement statement = connection.createStatement();
 
-            String query = "SELECT ProductName FROM products";
-
+            String query = "SELECT ProductID, ProductName, UnitPrice, UnitsInStock FROM products";
             ResultSet results = statement.executeQuery(query);
 
             while (results.next()) {
-                System.out.println(results.getString("ProductName"));
+                System.out.println("Product Id: " + results.getInt("ProductID"));
+                System.out.println("Name: " + results.getString("ProductName"));
+                System.out.println("Price: " + results.getBigDecimal("UnitPrice"));
+                System.out.println("Stock: " + results.getInt("UnitsInStock"));
+                System.out.println("-------------------------");
             }
 
             results.close();
